@@ -1,6 +1,6 @@
 {
   "name": "dsh-audio-transcribe",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Local-only audio transcription via whisper.cpp for DSH — transcribe meeting recordings, interviews and voice memos into analyzable text. Audio never leaves your machine.",
   "type": "module",
   "main": "./dist/index.js",
