@@ -1,0 +1,20 @@
+export declare const FAILURE_REASONS: {
+    readonly pathInvalid: "path_invalid";
+    readonly fileNotFound: "file_not_found";
+    readonly formatRejected: "format_rejected";
+    readonly engineMissing: "engine_missing";
+    readonly modelMissing: "model_missing";
+    readonly timeout: "timeout";
+    readonly engineFailed: "engine_failed";
+    readonly outputUnreadable: "output_unreadable";
+};
+export type FailureReason = (typeof FAILURE_REASONS)[keyof typeof FAILURE_REASONS];
+export declare function buildPathInvalidMessage(rawInput: string): string;
+export declare function buildFileNotFoundMessage(absolutePath: string): string;
+export declare function buildFormatRejectedMessage(extension: string): string;
+export declare function buildEngineMissingMessage(): string;
+export declare function buildModelMissingMessage(modelPath: string): string;
+export declare function buildTimeoutMessage(timeoutMs: number): string;
+export declare function buildEngineFailedMessage(stderrTail: string): string;
+export declare function buildOutputUnreadableMessage(outputPath: string): string;
+export declare function buildUnknownFailureMessage(stderrTail: string): string;

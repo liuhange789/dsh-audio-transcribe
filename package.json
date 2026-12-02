@@ -1,0 +1,60 @@
+{
+  "name": "dsh-audio-transcribe",
+  "version": "0.1.0",
+  "description": "Local-only audio transcription via whisper.cpp for DSH — transcribe meeting recordings, interviews and voice memos into analyzable text. Audio never leaves your machine.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "whisper",
+    "whisper-cpp",
+    "speech-to-text",
+    "transcription",
+    "local-first",
+    "privacy"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-transform-types scripts/runTests.mjs",
+    "test:win": "node --experimental-transform-types scripts/runTests.mjs",
+    "prepublishOnly": "npm run typecheck && npm run test:win && npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/liuhange789/dsh-audio-transcribe.git"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.9.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
